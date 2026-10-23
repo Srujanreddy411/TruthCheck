@@ -90,7 +90,7 @@ left over from Wikipedia preprocessing — the model is keying on formatting res
 And `beyoncé` is the single strongest claim-block negative for NEI, which is a
 memorised topic quirk, not anything you would call learned behaviour.
 
-**What this means:** *[to write]*
+**What this means:** The annotators who made the FEVER's claims took true statements and converted them into false ones. So the refuted claims ended up with phrases opposite to the SUPPORTED, and the model learned the phrasing rather than checking against evidence. For this class, it never looks at the evidence ata ll
 
 ## Experiment 3 — feature removal
 
@@ -102,7 +102,7 @@ scratch, and rescored.
 
 80.7%. Down 1.3 points.
 
-**What this means:** *[to write]*
+**What this means:** 
 
 ## What the architecture can and cannot do
 
