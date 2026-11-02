@@ -102,7 +102,7 @@ scratch, and rescored.
 
 80.7%. Down 1.3 points.
 
-**What this means:** 
+**What this means: The artifact isn't fifteen words. It's a pattern spread across hundreds of correlated terms. ** 
 
 ## What the architecture can and cannot do
 
@@ -122,7 +122,7 @@ pattern-matching rather than verification. That ceiling is structural.
 
 ## Conclusion
 
-*[to write]*
+*82% on FEVER, came from the annotator phrasing rather than evidence verification. The model trained on only claims got 61% against 55% which is the floor. The coefficients showed that top 15 REFUTES features are from the claim block; all are negation words and none from evidence. The removal test proved that it can't be deleted. If top 15 are deleted the next 15 takes over. *
 
 ## Reproduction notes
 
