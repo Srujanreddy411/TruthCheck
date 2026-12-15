@@ -4,6 +4,9 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from scipy.sparse import hstack
 from sklearn.linear_model import LogisticRegression
 import joblib
+from sklearn.calibration import CalibratedClassifierCV
+from sklearn.frozen import FrozenEstimator 
+
 
 ds = load_dataset("maxzoech/fever")
 df_train = ds["train"].to_pandas()
@@ -70,4 +73,14 @@ val_data = {
 
 joblib.dump(artifact_bundle, "models/truthcheck.joblib")
 joblib.dump(val_data, "models/val_data.joblib")
+
+#fitting isotonic calibrator on validation split
+iso_model = CalibratedClassifierCV(FrozenEstimator(model), method="isotonic")
+iso_model.fit(val_tfidf, y_val)
+
+joblib.dump({
+    "claim_vectorizer": claim_vectorizer,
+    "evidence_vectorizer": evidence_vectorizer,
+    "model": iso_model
+}, "models/truthcheck_calibrated_iso.joblib")
 
